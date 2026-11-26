@@ -40,7 +40,7 @@ variable "sql_tier" {
 variable "database_version" {
   description = "Cloud SQL MySQL version. Changing it on an existing instance runs an in-place major version upgrade."
   type        = string
-  default     = "MYSQL_8_0"
+  default     = "MYSQL_8_4"
 }
 
 variable "machine_type" {

@@ -7,10 +7,11 @@ service_account_email = "tee-runtime@PROJECT_ID.iam.gserviceaccount.com"
 # in the same GCP project so resource names stay unique.
 # deploy_suffix = "my-stack"
 
-# Stock tee-node image. This deploys extension 0. Replace it with your own
-# extension image when you are not running the base image.
-tee_node_docker_image  = "ghcr.io/flare-foundation/tee-node:v0.0.29"
-tee_proxy_docker_image = "ghcr.io/flare-foundation/tee-proxy:v0.0.27"
+# Stock images for extension 0. tee-proxy v0.1.0 is fcc-proxy and matches
+# fcc-node v0.1.0, published as tee-node v0.1.0. Replace tee_node_docker_image
+# with your own extension image when you are not running the base image.
+tee_node_docker_image  = "ghcr.io/flare-foundation/tee-node:v0.1.0"
+tee_proxy_docker_image = "ghcr.io/flare-foundation/tee-proxy:v0.1.0"
 
 tee_proxy_private_key = "0x..."
 initial_owner         = "0x..." # machine owner address

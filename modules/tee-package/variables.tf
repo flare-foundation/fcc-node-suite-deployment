@@ -40,7 +40,7 @@ variable "service_account_email" {
 }
 
 variable "tee_node_docker_image" {
-  description = "Docker image used for tee-machine. E.g. ghcr.io/flare-foundation/tee-node:v0.0.29"
+  description = "Docker image used for tee-machine. E.g. ghcr.io/flare-foundation/tee-node:v0.1.0"
   type        = string
 }
 

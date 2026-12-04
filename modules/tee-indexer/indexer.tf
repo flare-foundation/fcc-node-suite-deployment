@@ -92,6 +92,8 @@ resource "google_compute_address" "tee_indexer_ip" {
 
 # Container-Optimized OS VM for tee-indexer
 resource "google_compute_instance" "tee_indexer" {
+  # checkov:skip=CKV_GCP_38: CSEK would put the raw disk key in Terraform state; the disk uses Google-managed encryption
+  # checkov:skip=CKV_GCP_40: a public IP is attached only in cli mode, for debugging
   name         = join("-", compact(["tee-indexer", var.cli ? "cli" : "", var.deploy_suffix]))
   zone         = var.zone
   machine_type = var.machine_type

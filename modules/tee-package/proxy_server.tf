@@ -148,6 +148,8 @@ resource "google_compute_address" "tee_proxy_ip" {
 
 # Container-Optimized OS VM for tee-proxy
 resource "google_compute_instance" "tee_proxy" {
+  # checkov:skip=CKV_GCP_38: CSEK would put the raw disk key in Terraform state; the disk uses Google-managed encryption
+  # checkov:skip=CKV_GCP_40: the static public IP is tee-proxy's registered external endpoint
   name         = join("-", compact(["tee-proxy", var.deploy_suffix]))
   zone         = var.zone
   machine_type = var.tee_proxy_machine_type
@@ -198,6 +200,7 @@ resource "google_compute_instance" "tee_proxy" {
 # than 6662: callers' egress policies often allow standard ports only. Plain
 # HTTP - never redirect it to https, Go clients turn a redirected POST into a GET.
 resource "google_compute_firewall" "allow_tee_proxy_external" {
+  # checkov:skip=CKV_GCP_106: tee-proxy's public API is served on port 80 by design, see the comment above
   name          = join("-", compact(["allow-tee-proxy-external", var.deploy_suffix]))
   network       = var.network
   direction     = "INGRESS"

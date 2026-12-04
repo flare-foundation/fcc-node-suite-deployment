@@ -13,6 +13,10 @@ resource "random_password" "db_reader" {
 
 # Cloud SQL MySQL instance for indexer
 resource "google_sql_database_instance" "indexer_db" {
+  # checkov:skip=CKV_GCP_6: private IP only, except in cli mode where cli_authorized_networks limits who can connect
+  # checkov:skip=CKV_GCP_14: backups are on when is_production; elsewhere the data can be re-indexed from the chain
+  # checkov:skip=CKV2_GCP_20: binary logging is on when is_production; elsewhere the data can be re-indexed from the chain
+  # checkov:skip=CKV_GCP_138: single-purpose instance, only the indexer's own users connect
   name             = join("-", compact(["tee-indexer-db", var.cli ? "cli" : "", var.deploy_suffix]))
   database_version = var.database_version
   region           = var.region

@@ -162,8 +162,8 @@ gcloud iam service-accounts add-iam-policy-binding "$SA" \
 ## Workload image
 
 `envs/example/terraform.tfvars.example` points
-`tee_node_docker_image` at `ghcr.io/flare-foundation/tee-node:v0.0.29` and
-`tee_proxy_docker_image` at `ghcr.io/flare-foundation/tee-proxy:v0.0.27`.
+`tee_node_docker_image` at `ghcr.io/flare-foundation/tee-node:v0.1.0` and
+`tee_proxy_docker_image` at `ghcr.io/flare-foundation/tee-proxy:v0.1.0`.
 Extension `0` uses those. You do not build a proxy image for the scaffold:
 tee-proxy stays on the stock image.
 
@@ -288,7 +288,7 @@ service_account_email = "tee-runtime@PROJECT_ID.iam.gserviceaccount.com"
 deploy_suffix         = "coston2-scaffold"
 
 tee_node_docker_image  = "ghcr.io/OWNER/extension-scaffold@sha256:DIGEST"
-tee_proxy_docker_image = "ghcr.io/flare-foundation/tee-proxy:v0.0.27"
+tee_proxy_docker_image = "ghcr.io/flare-foundation/tee-proxy:v0.1.0"
 
 tee_proxy_private_key = "0x..."
 initial_owner         = "0x..." # INITIAL_OWNER

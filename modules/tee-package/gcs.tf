@@ -1,4 +1,6 @@
 resource "google_storage_bucket" "tee_proxy" {
+  # checkov:skip=CKV_GCP_62: private bucket used only by tee-proxy's own service account; a separate log bucket adds cost for no reader
+  # checkov:skip=CKV_GCP_78: private bucket written only by tee-proxy; versioning is left off on purpose
   name                        = join("-", compact([var.project, "tee-proxy", var.deploy_suffix]))
   project                     = var.project
   location                    = var.region

@@ -3,6 +3,8 @@ locals {
 }
 
 resource "google_compute_instance" "tee_machine" {
+  # checkov:skip=CKV_GCP_32: block-project-ssh-keys is set inside merge() below, which checkov cannot evaluate
+  # checkov:skip=CKV_GCP_38: CSEK would put the raw disk key in Terraform state; the disk uses Google-managed encryption and Confidential VM memory encryption
   name         = join("-", compact(["tee-machine", var.deploy_suffix]))
   zone         = var.zone
   machine_type = var.tee_machine_type
